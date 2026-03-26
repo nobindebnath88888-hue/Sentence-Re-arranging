@@ -11,7 +11,8 @@ html,body{width:100%;height:100%;overflow:hidden}
 body{background:#0a1628;background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(26,51,96,.55) 0%,transparent 60%);font-family:'Crimson Text',serif;color:#e8d5a0;transition:background .35s,color .35s}
 .screen{display:none;width:100vw;height:100vh}
 .screen.active{display:flex}
-#ls{align-items:center;justify-content:center}
+#ls{align-items:center;justify-content:center;overflow-y:auto}
+.lw{max-height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 
 /* ── Login ──────────────────────────────────────────────── */
 .lw{display:flex;flex-direction:column;align-items:center;gap:22px;padding:20px}
@@ -120,7 +121,7 @@ input[type=text]:focus{border-color:#b8860b;box-shadow:0 0 10px rgba(180,140,50,
 .opp-name.elim{text-decoration:line-through;opacity:.4;color:#e74c3c}
 
 /* ── Sentence Game ──────────────────────────────────────── */
-.game-area{width:100%;max-width:680px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.game-area{width:100%;max-width:680px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;box-sizing:border-box}
 
 /* Question header */
 .q-header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -164,6 +165,9 @@ input[type=text]:focus{border-color:#b8860b;box-shadow:0 0 10px rgba(180,140,50,
 .clear-btn{background:rgba(80,60,20,.4);border:1px solid rgba(180,140,50,.3);border-radius:7px;color:#b0a060;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.06em;padding:8px 16px;cursor:pointer;transition:all .2s}
 .clear-btn:hover:not(:disabled){background:rgba(120,90,20,.5);color:#d4b860}
 .clear-btn:disabled{opacity:.3;cursor:default}
+.skip-btn{background:rgba(60,80,140,.3);border:1px solid rgba(100,130,220,.35);border-radius:7px;color:#8090d0;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.06em;padding:8px 14px;cursor:pointer;transition:all .2s}
+.skip-btn:hover:not(:disabled){background:rgba(80,110,200,.4);color:#a0b8ff}
+.skip-btn:disabled{opacity:.3;cursor:default}
 
 /* Activity log (replaces fill log) */
 .gls{border-top:1px solid rgba(180,140,50,.1);padding:6px 10px;display:flex;flex-direction:column;gap:4px;height:125px;flex-shrink:0}
@@ -245,7 +249,7 @@ body.light .toast{background:rgba(255,252,238,.97);border-color:rgba(140,100,20,
 body.light #board-notif{background:rgba(255,252,236,.97)}
 body.light .vote-box{background:rgba(255,252,238,.98);border-color:rgba(140,100,20,.3)}
 body.light .vote-box p{color:#706050}
-body.light #mob-drawer{background:transparent;border-color:rgba(140,100,20,.35)}
+body.light #mob-drawer{background:rgba(255,250,235,.97);border-color:rgba(140,100,20,.35)}
 body.light .mob-handle{color:#3a2800;text-shadow:0 1px 4px rgba(255,240,180,.9)}
 body.light .mob-tab{color:#6a4a00;text-shadow:0 1px 3px rgba(255,240,180,.8)}
 body.light .mob-tab.active{color:#7a3000;border-bottom-color:#b8860b;text-shadow:0 0 6px rgba(180,100,0,.5)}
@@ -256,31 +260,39 @@ body.light .mob-tab.active{color:#7a3000;border-bottom-color:#b8860b;text-shadow
   #gs{overflow:hidden!important}
   .gl{display:block!important;position:relative;width:100vw;height:100dvh}
   .sp{display:none!important}
-  .cc2{position:absolute!important;top:0;left:0;right:0;bottom:0;padding:2px 4px!important;overflow-y:auto!important;gap:4px!important;align-items:center!important}
-  .ctrls{gap:3px!important;padding:1px 0!important}
+  .cc2{position:absolute!important;top:0;left:0;right:0;bottom:60px;padding:2px 6px 10px!important;overflow-y:auto!important;gap:4px!important;align-items:center!important;-webkit-overflow-scrolling:touch}
+  .ctrls{gap:3px!important;padding:1px 0!important;flex-wrap:wrap!important}
   #td{font-size:9px!important;padding:2px 8px!important}
-  .rotbtn,.actbtn,.drawbtn{font-size:9px!important;padding:3px 7px!important}
-  .team-prog-wrap{gap:3px!important}
+  .actbtn,.drawbtn{font-size:9px!important;padding:3px 7px!important}
+  .team-prog-wrap{gap:3px!important;width:100%!important}
   .team-bar-block{padding:4px 7px!important;gap:3px!important}
   .team-label{font-size:9px!important}
   .team-pct-big{font-size:10px!important}
   .team-main-track{height:7px!important}
   .player-row{padding:1px 0!important}
   .prog-name,.opp-name{font-size:8px!important;min-width:32px!important}
-  .heart{font-size:8px!important}
-  .word-token{font-size:11px!important;padding:4px 8px!important}
+  /* Compact hearts to a count on mobile */
+  .hearts{display:none!important}
+  .game-area{width:100%!important;max-width:100%!important;padding:0 2px!important}
+  .word-token{font-size:11px!important;padding:5px 9px!important;white-space:normal!important;word-break:break-word!important;touch-action:manipulation!important;min-height:34px!important;cursor:pointer!important}
+  .word-pool{gap:5px!important;padding:8px!important}
+  .answer-zone{min-height:60px!important;gap:5px!important;padding:28px 8px 8px!important}
+  .q-card{padding:10px 12px!important}
   .q-hint{font-size:13px!important}
+  .action-row{gap:6px!important}
+  .submit-btn,.clear-btn,.skip-btn{font-size:11px!important;padding:9px 12px!important;min-height:40px!important}
   #mob-drawer{
     position:fixed;bottom:0;left:0;right:0;
-    background:transparent;
-    backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:rgba(6,12,28,.97);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
     border-top:1px solid rgba(180,140,50,.30);
     border-radius:14px 14px 0 0;
     z-index:100;max-height:65dvh;
     display:flex;flex-direction:column;
-    transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)
+    transform:translateY(calc(100% - 44px));transition:transform .3s cubic-bezier(.4,0,.2,1)
   }
   #mob-drawer.open{transform:translateY(0)}
+  #mob-drawer:not(.open) .mob-tabs,#mob-drawer:not(.open) .mob-panel{display:none!important}
   .mob-handle{
     text-align:center;padding:7px 0 5px;
     font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:.10em;
@@ -297,7 +309,7 @@ body.light .mob-tab.active{color:#7a3000;border-bottom-color:#b8860b;text-shadow
   .mob-tab.active{color:#ffe080;border-bottom:2px solid #ffe080;background:transparent;text-shadow:0 0 8px rgba(255,200,0,.6)}
   .mob-panel{display:none;flex:1;overflow-y:auto;flex-direction:column;min-height:0;background:transparent}
   .mob-panel.active{display:flex}
-  #mob-openbtn{position:fixed;bottom:10px;right:10px;width:40px;height:40px;border-radius:50%;background:rgba(180,140,50,.22);border:1px solid rgba(180,140,50,.45);color:#d4a017;font-size:17px;cursor:pointer;z-index:99;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,0,0,.55)}
+  #mob-openbtn{display:none!important}
 }
 @media(min-width:641px){#mob-drawer{display:none!important}#mob-openbtn{display:none!important}}
 @media(max-width:640px){#mob-openbtn{display:flex}}
@@ -469,26 +481,26 @@ const PM={
 
 // ── Question bank (20 questions) ───────────────────────────
 const QUESTIONS=[
-  {hint:"A famous proverb about time.",sentence:"The early bird catches the worm"},
-  {hint:"A well-known quote about actions and words.",sentence:"Actions speak louder than words"},
-  {hint:"A saying about perseverance.",sentence:"If at first you do not succeed try again"},
-  {hint:"A quote about knowledge and power.",sentence:"Knowledge is power and power is knowledge"},
-  {hint:"A proverb about appearances.",sentence:"All that glitters is not gold"},
-  {hint:"About the value of friendship.",sentence:"A friend in need is a friend indeed"},
-  {hint:"A saying about preparation.",sentence:"Failing to plan is planning to fail"},
-  {hint:"About unity and strength.",sentence:"United we stand divided we fall"},
-  {hint:"About looking before you act.",sentence:"Look before you leap into the unknown"},
-  {hint:"About honesty.",sentence:"Honesty is the best policy in every situation"},
-  {hint:"A proverb about patience.",sentence:"Good things come to those who wait"},
-  {hint:"About learning from mistakes.",sentence:"Every mistake is a chance to learn something new"},
-  {hint:"About opportunity.",sentence:"Opportunity knocks only once at your door"},
-  {hint:"About teamwork.",sentence:"Two heads are always better than one"},
-  {hint:"About courage and fear.",sentence:"Courage is not the absence of fear"},
-  {hint:"A saying about change.",sentence:"Change is the only constant thing in life"},
-  {hint:"About simplicity.",sentence:"Simple solutions are often the best solutions"},
-  {hint:"About curiosity.",sentence:"Curiosity is the beginning of all great discoveries"},
-  {hint:"About hard work.",sentence:"There is no substitute for hard work and dedication"},
-  {hint:"About dreams and action.",sentence:"Dreams without action are just wishes in the wind"},
+  {hint:"A famous English proverb about seizing opportunities early.",author:"English Proverb",bio:"This centuries-old English saying dates back to the 1600s. It encourages people to start work early and be proactive. The earliest written record appears in John Ray's collection of English proverbs from 1670, and it remains one of the most recognized sayings in the English language.",sentence:"The early bird catches the worm"},
+  {hint:"A well-known saying about deeds versus words.",author:"Abraham Lincoln (attributed)",bio:"Abraham Lincoln (1809–1865) was the 16th President of the United States. He led the nation through the Civil War and abolished slavery. Though this phrase is attributed to many, Lincoln's leadership embodied its spirit — he was known for decisive action over empty rhetoric, preserving the Union through one of its darkest periods.",sentence:"Actions speak louder than words"},
+  {hint:"A motivational saying about never giving up.",author:"W.C. Fields",bio:"W.C. Fields (1880–1946) was an American comedian, actor, and writer known for his deadpan style. Though he said this line with comic irony, it became one of the most quoted pieces of advice in popular culture. Fields rose from poverty to become one of Hollywood's biggest stars through sheer persistence.",sentence:"If at first you do not succeed try again"},
+  {hint:"A quote connecting knowledge and authority.",author:"Francis Bacon",bio:"Sir Francis Bacon (1561–1626) was an English philosopher, statesman, and scientist who pioneered the scientific method. His phrase 'Scientia est potentia' (Knowledge is power) became one of the most influential ideas in Western thought, arguing that understanding the natural world gives humanity the power to shape it.",sentence:"Knowledge is power and power is knowledge"},
+  {hint:"A Shakespearean warning about false appearances.",author:"William Shakespeare",bio:"William Shakespeare (1564–1616) was an English playwright and poet widely regarded as the greatest writer in the English language. This line comes from The Merchant of Venice (Act II, Scene VII), where it warns Prince Morocco not to judge by surface appearances — a timeless lesson about deception and true value.",sentence:"All that glitters is not gold"},
+  {hint:"A proverb about loyalty in hard times.",author:"Richard Graves",bio:"This proverb is often attributed to Richard Graves (1715–1804), an English author and clergyman who used a similar phrase in his 1773 novel. The sentiment is ancient — it reflects a universal truth that true friendship reveals itself most clearly during difficult times.",sentence:"A friend in need is a friend indeed"},
+  {hint:"A modern saying about the importance of planning.",author:"Benjamin Franklin (adapted)",bio:"Benjamin Franklin (1706–1790) was one of America's founding fathers — a scientist, inventor, diplomat, and writer. His actual quote was 'By failing to prepare, you are preparing to fail.' This adapted version captures the same wisdom: effective planning is fundamental to success in any endeavor.",sentence:"Failing to plan is planning to fail"},
+  {hint:"A patriotic motto about the power of unity.",author:"Aesop (adapted)",bio:"This phrase traces back to Aesop's fables (620–564 BCE), the legendary Greek storyteller. His fable of the bundle of sticks demonstrated that unity brings strength while division brings vulnerability. The phrase later appeared in John Dickinson's 1768 'Liberty Song' and became a motto for the American colonies.",sentence:"United we stand divided we fall"},
+  {hint:"A proverb urging caution before bold action.",author:"Samuel Butler",bio:"Samuel Butler (1612–1680) was an English poet and satirist best known for his mock-heroic poem 'Hudibras.' He popularized this phrase in his writing, though the concept appears in Aesop and ancient texts. It remains a cornerstone of cautious wisdom, reminding us to think carefully before committing to irreversible actions.",sentence:"Look before you leap into the unknown"},
+  {hint:"A fundamental principle about truthfulness.",author:"Benjamin Franklin",bio:"Benjamin Franklin (1706–1790) first recorded this proverb in his famous 'Poor Richard's Almanack' in 1736. As a diplomat and statesman, Franklin understood that trust built on honesty was more durable than any short-term gain from deception. His almanac shaped the moral outlook of a generation of Americans.",sentence:"Honesty is the best policy in every situation"},
+  {hint:"A reassuring proverb about the reward of patience.",author:"Lady Mary Montgomerie Currie",bio:"Though often thought ancient, this saying was popularized by Lady Mary Montgomerie Currie (1843–1905), a Scottish poet who published under the pen name 'Violet Fane.' She used the phrase in her 1892 poem. It captures the optimistic belief that persistence and patience are eventually rewarded.",sentence:"Good things come to those who wait"},
+  {hint:"An optimistic view of failure as a learning tool.",author:"John Dewey",bio:"John Dewey (1859–1952) was an American philosopher, psychologist, and educational reformer who profoundly shaped modern education. He believed that learning happens through experience and reflection on mistakes rather than rote memorization. His ideas underpin modern growth mindset thinking promoted by psychologists like Carol Dweck.",sentence:"Every mistake is a chance to learn something new"},
+  {hint:"A saying about the fleeting nature of chances.",author:"English Proverb",bio:"This proverb appears in various forms across many cultures, from the Latin 'Occasio aegre offertur' to its English rendition. It captures a universal anxiety: opportunities are rare and fleeting. The image of a door that opens briefly before closing forever makes this one of the most emotionally resonant pieces of folk wisdom.",sentence:"Opportunity knocks only once at your door"},
+  {hint:"A classic saying about collaborative thinking.",author:"John Heywood",bio:"John Heywood (1497–c.1580) was an English playwright and epigrammatist who compiled the first major collection of English proverbs in 1546, where this saying first appeared in print. Heywood's collection preserved centuries of folk wisdom and directly influenced Shakespeare and many other writers.",sentence:"Two heads are always better than one"},
+  {hint:"A powerful modern definition of bravery.",author:"Nelson Mandela",bio:"Nelson Mandela (1918–2013) was a South African anti-apartheid activist who spent 27 years in prison before becoming South Africa's first democratically elected president. This quote reflects his own life: he felt fear but acted anyway. His courage in the face of systemic oppression became an inspiration for human rights movements worldwide.",sentence:"Courage is not the absence of fear"},
+  {hint:"A philosophical observation about the nature of existence.",author:"Heraclitus",bio:"Heraclitus of Ephesus (c.535–c.475 BCE) was a pre-Socratic Greek philosopher famous for his doctrine of constant flux. His original Greek phrase 'panta rhei' (everything flows) expressed the idea that reality is fundamentally dynamic. This paradox — that change itself is the one unchanging truth — influenced Plato, Hegel, and modern physics.",sentence:"Change is the only constant thing in life"},
+  {hint:"A design principle favoring elegant simplicity.",author:"Leonardo da Vinci",bio:"Leonardo da Vinci (1452–1519) was an Italian Renaissance polymath — painter, sculptor, architect, musician, engineer, and scientist. This design philosophy is attributed to him and perfectly reflects his approach: his greatest works achieve extraordinary impact through elegant economy of means.",sentence:"Simple solutions are often the best solutions"},
+  {hint:"A statement about the engine behind all discovery.",author:"Marie Curie",bio:"Marie Curie (1867–1934) was a Polish-French physicist and chemist who conducted pioneering research on radioactivity. She was the first woman to win a Nobel Prize and the only person to win Nobels in two different sciences (Physics 1903, Chemistry 1911). Her insatiable curiosity drove discoveries that transformed medicine and science.",sentence:"Curiosity is the beginning of all great discoveries"},
+  {hint:"A famous declaration about the value of effort.",author:"Thomas Edison",bio:"Thomas Edison (1847–1931) was an American inventor who held over 1,000 US patents. He developed the phonograph, the motion picture camera, and a practical electric light bulb. Edison was famous for his relentless work ethic — famously saying genius is 1% inspiration and 99% perspiration, embodying this principle in every invention.",sentence:"There is no substitute for hard work and dedication"},
+  {hint:"A poetic reminder that ambition requires action.",author:"Walt Disney",bio:"Walt Disney (1901–1966) was an American entrepreneur, animator, and film producer who revolutionized family entertainment. He co-founded The Walt Disney Company and created iconic characters like Mickey Mouse. This quote reflects his life philosophy — he transformed impossible dreams into reality through persistent, bold action at every stage of his career.",sentence:"Dreams without action are just wishes in the wind"},
 ];
 
 // ── Seeded RNG / shuffle ───────────────────────────────────
@@ -503,7 +515,7 @@ function buildQuestions(roomId){
   return selected.map((q,i)=>{
     const words=q.sentence.split(' ');
     const rng2=mulberry32(hashStr(roomId+'_q'+i));
-    return{hint:q.hint,sentence:q.sentence,words:shuffle(words,rng2)};
+    return{hint:q.hint,author:q.author,bio:q.bio,sentence:q.sentence,words:shuffle(words,rng2)};
   });
 }
 
@@ -522,6 +534,7 @@ let _gameActive=false;
 let _currentQ=0;
 let _arranged=[];         // words currently placed in answer zone
 let _pool=[];             // words still in pool
+let _skipped={};          // skipped question indices
 
 // Drag state
 let _dragSrc=null,_dragFrom=null; // 'pool' | 'answer'
@@ -548,7 +561,7 @@ function updateProgress(){
   const myPlayersHTML=myColors.map(c=>{
     const pm=PM[c];const s=myScore[c]||0;const mk=_err[c]||0;const el=_elim[c];
     const pct2=total>0?Math.round(s/total*100):0;
-    const hearts=[0,1,2].map(i=>`<span class="heart${i<mk?' lost':''}">♥</span>`).join('');
+    const hearts=[0,1,2,3,4,5,6,7].map(i=>`<span class="heart${i<mk?' lost':''}">♥</span>`).join('');
     return`<div class="player-row">
       <div class="prog-dot" style="background:${pm.dot}"></div>
       <span class="prog-name${el?' elim':''}">${pm.label}</span>
@@ -560,7 +573,7 @@ function updateProgress(){
 
   const oppPlayersHTML=oppColors.map(c=>{
     const pm=PM[c];const mk=_err[c]||0;const el=_elim[c];
-    const hearts=[0,1,2].map(i=>`<span class="heart${i<mk?' lost':''}">♥</span>`).join('');
+    const hearts=[0,1,2,3,4,5,6,7].map(i=>`<span class="heart${i<mk?' lost':''}">♥</span>`).join('');
     return`<div class="opp-player">
       <div class="prog-dot" style="background:${pm.dot}"></div>
       <span class="opp-name${el?' elim':''}">${pm.label}</span>
@@ -590,13 +603,35 @@ function updateProgress(){
     </div>`;
 }
 
+// ── End screen with author bios ───────────────────────────
+function showEndScreen(ga){
+  if(!_questions)return;
+  const result=GS?.winner==='draw'?'🤝 DRAW'
+    :GS?.winner===_myTeam?'🏆 YOUR TEAM WINS!'
+    :'💀 ENEMY TEAM WINS!';
+  const col=GS?.winner===_myTeam?'#40b060':GS?.winner==='draw'?'#b8860b':'#e05050';
+  const bios=_questions.map((q,i)=>`
+    <div style="background:rgba(8,16,40,.85);border:1px solid rgba(180,140,50,.18);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:5px">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-family:'Cinzel',serif;font-size:9px;color:#506080;letter-spacing:.1em">Q${i+1}</span>
+        <span style="font-family:'Cinzel',serif;font-size:11px;color:#ffe680;flex:1">${esc(q.sentence)}</span>
+      </div>
+      <span style="font-family:'Cinzel',serif;font-size:10px;color:#b8860b;letter-spacing:.08em">— ${esc(q.author)}</span>
+      <span style="font-size:12px;color:#a0b0c8;line-height:1.55">${esc(q.bio)}</span>
+    </div>`).join('');
+  ga.innerHTML=`
+    <div style="font-family:'Cinzel',serif;font-size:18px;font-weight:900;color:${col};text-align:center;letter-spacing:.14em;padding:6px 0">${result}</div>
+    <div style="font-family:'Cinzel',serif;font-size:11px;color:#7080a0;text-align:center;margin-bottom:4px;letter-spacing:.08em">📖 MEET THE AUTHORS BEHIND TODAY'S QUOTES</div>
+    <div style="display:flex;flex-direction:column;gap:8px;width:100%">${bios}</div>`;
+}
+
 // ── Render game area ───────────────────────────────────────
 function renderGame(){
   const ga=document.getElementById('game-area');
   if(!_questions){ga.innerHTML='<div style="font-family:Cinzel,serif;font-size:11px;color:#506080;text-align:center;padding:20px">Loading questions…</div>';return;}
 
   if(GS?.winner){
-    ga.innerHTML='';return;
+    showEndScreen(ga);return;
   }
 
   // Find the next unsolved question for MY team
@@ -637,6 +672,7 @@ function renderGame(){
     <div class="q-card">
       <span class="q-label">💡 Hint</span>
       <span class="q-hint">${esc(q.hint)}</span>
+      <span style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;color:#b8860b;margin-top:2px">— ${esc(q.author)}</span>
     </div>
     <div class="answer-zone" id="answer-zone">
       <span class="answer-zone-label">YOUR ANSWER</span>
@@ -649,6 +685,7 @@ function renderGame(){
     <div class="action-row">
       <button class="submit-btn" id="submit-btn" ${(!canPlay||_arranged.length===0)?'disabled':''}>✓ Submit Answer</button>
       <button class="clear-btn" id="clear-btn" ${(!canPlay||_arranged.length===0)?'disabled':''}>↺ Clear</button>
+      <button class="skip-btn" id="skip-btn" ${!canPlay?'disabled':''}>⏭ Skip</button>
     </div>`;
 
   if(!canPlay) return;
@@ -691,6 +728,35 @@ function attachGameListeners(){
       e.dataTransfer.effectAllowed='move';
     });
     el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+    // Touch support
+    el.addEventListener('touchstart',e=>{
+      _dragFrom=el.dataset.from;_dragIdx=+el.dataset.idx;
+      el.classList.add('dragging');
+    },{passive:true});
+    el.addEventListener('touchend',e=>{
+      el.classList.remove('dragging');
+      const touch=e.changedTouches[0];
+      const target=document.elementFromPoint(touch.clientX,touch.clientY);
+      const az=document.getElementById('answer-zone');
+      const wp=document.getElementById('word-pool');
+      if(az&&(az===target||az.contains(target))){
+        if(_dragFrom==='pool'){const w=_pool[_dragIdx];_pool.splice(_dragIdx,1);_arranged.push(w);renderGame();}
+      } else if(wp&&(wp===target||wp.contains(target))){
+        if(_dragFrom==='answer'){const w=_arranged[_dragIdx];_arranged.splice(_dragIdx,1);_pool.push(w);renderGame();}
+      } else if(target&&target.classList.contains('word-token')){
+        // Dropped onto another token — smart insert
+        const toFrom=target.dataset.from;const toIdx=+target.dataset.idx;
+        if(_dragFrom==='pool'&&toFrom==='answer'){
+          const w=_pool[_dragIdx];_pool.splice(_dragIdx,1);_arranged.splice(toIdx,0,w);renderGame();
+        } else if(_dragFrom==='answer'&&toFrom==='pool'){
+          const w=_arranged[_dragIdx];_arranged.splice(_dragIdx,1);_pool.push(w);renderGame();
+        } else if(_dragFrom==='answer'&&toFrom==='answer'&&_dragIdx!==toIdx){
+          const w=_arranged.splice(_dragIdx,1)[0];_arranged.splice(toIdx,0,w);renderGame();
+        } else if(_dragFrom==='pool'&&toFrom==='pool'&&_dragIdx!==toIdx){
+          // do nothing
+        }
+      }
+    },{passive:true});
   });
 
   // Answer zone drop
@@ -732,10 +798,13 @@ function attachGameListeners(){
   const cb=document.getElementById('clear-btn');
   if(cb)cb.addEventListener('click',()=>{
     _pool=[..._questions[_currentQ].words];
-    // re-shuffle pool the same as original
     _arranged=[];
     renderGame();
   });
+
+  // Skip
+  const skp=document.getElementById('skip-btn');
+  if(skp)skp.addEventListener('click',skipQuestion);
 }
 
 // ── Submit answer ──────────────────────────────────────────
@@ -760,11 +829,11 @@ async function submitAnswer(){
     const nm=(_err[myColor]||0)+1;
     const upd={};
     upd[`sentenceRooms/${roomId}/mistakes/${myColor}`]=nm;
-    if(nm>=3){
+    if(nm>=8){
       upd[`sentenceRooms/${roomId}/eliminated/${myColor}`]=true;
       const pk=push(ref(db,`sentenceRooms/${roomId}/chat/public`)).key;
       upd[`sentenceRooms/${roomId}/chat/public/${pk}`]={
-        text:`${PM[myColor].label} (${myName}) eliminated after 3 wrong answers!`,
+        text:`${PM[myColor].label} (${myName}) eliminated after 8 wrong answers!`,
         name:'System',color:'system',ts:Date.now()
       };
     }
@@ -774,8 +843,30 @@ async function submitAnswer(){
       t.classList.add('error-flash');
       setTimeout(()=>t.classList.remove('error-flash'),400);
     });
-    showToast(nm>=3?'Eliminated! 3 wrong answers.':`Wrong! ${3-nm} attempt${3-nm===1?'':'s'} left`);
+    showToast(nm>=8?'Eliminated! 8 wrong answers.':`Wrong! ${8-nm} attempt${8-nm===1?'':'s'} left`);
   }
+}
+
+// ── Skip question ─────────────────────────────────────────
+function skipQuestion(){
+  if(!_questions||!GS||GS.winner||_elim[myColor])return;
+  // Move current question to end of pool (cycle it)
+  _skipped=_skipped||{};
+  _skipped[_currentQ]=true;
+  // Find next unsolved+unskipped, else clear skips and try again
+  const mySolved=_solved[_myTeam]||{};
+  let next=null;
+  for(let i=_currentQ+1;i<_questions.length;i++){if(!mySolved[i]&&!_skipped[i]){next=i;break;}}
+  if(next===null){
+    // All remaining are skipped — reset skips and find first unsolved
+    _skipped={};
+    for(let i=0;i<_questions.length;i++){if(!mySolved[i]){next=i;break;}}
+  }
+  if(next===null)return;
+  _currentQ=next;
+  initQuestion(next);
+  renderGame();
+  showToast('Skipped! Try it again later.');
 }
 
 // ── Snapshot handler ───────────────────────────────────────
@@ -883,7 +974,7 @@ function resign(){
   if(!confirm(`Resign as ${PM[myColor]?.label}? Your teammate can still play.`))return;
   const upd={};
   upd[`sentenceRooms/${roomId}/eliminated/${myColor}`]=true;
-  upd[`sentenceRooms/${roomId}/mistakes/${myColor}`]=3;
+  upd[`sentenceRooms/${roomId}/mistakes/${myColor}`]=8;
   const pk=push(ref(db,`sentenceRooms/${roomId}/chat/public`)).key;
   upd[`sentenceRooms/${roomId}/chat/public/${pk}`]={text:`${PM[myColor].label} (${myName}) resigned.`,name:'System',color:'system',ts:Date.now()};
   update(ref(db),upd);_gameActive=false;renderGame();
