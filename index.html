@@ -73,7 +73,7 @@ input[type=text]:focus{border-color:#b8860b;box-shadow:0 0 10px rgba(180,140,50,
 .rid{font-family:'Cinzel',serif;font-size:10px;color:#506080;text-align:center;margin-top:5px}.rid span{color:#b8860b;font-weight:700}
 
 /* ── Centre column ──────────────────────────────────────── */
-.cc2{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:6px 8px;overflow-y:auto;min-height:0;background:rgba(6,10,22,.55);transition:background .35s}
+.cc2{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:6px 8px;overflow:hidden;min-height:0;height:100%;background:rgba(6,10,22,.55);transition:background .35s}
 
 /* Controls */
 .ctrls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;padding:2px 0;flex-shrink:0}
@@ -86,7 +86,7 @@ input[type=text]:focus{border-color:#b8860b;box-shadow:0 0 10px rgba(180,140,50,
 .drawbtn:hover{background:rgba(80,160,255,.22);color:#90c8ff}
 
 /* ── Team Progress Bars ─────────────────────────────────── */
-.team-prog-wrap{width:100%;max-width:680px;display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.team-prog-wrap{width:100%;max-width:680px;display:flex;flex-direction:column;gap:5px;flex-shrink:0;flex-grow:0}
 .team-bar-block{border-radius:8px;padding:7px 10px;border:1px solid;display:flex;flex-direction:column;gap:5px}
 .team-bar-block.us{background:rgba(224,80,80,.06);border-color:rgba(224,80,80,.2)}
 .team-bar-block.them{background:rgba(64,176,96,.06);border-color:rgba(64,176,96,.2)}
@@ -121,7 +121,8 @@ input[type=text]:focus{border-color:#b8860b;box-shadow:0 0 10px rgba(180,140,50,
 .opp-name.elim{text-decoration:line-through;opacity:.4;color:#e74c3c}
 
 /* ── Sentence Game ──────────────────────────────────────── */
-.game-area{width:100%;max-width:680px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;box-sizing:border-box}
+.game-area{width:100%;max-width:680px;display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding-bottom:8px}.game-area::-webkit-scrollbar{width:4px}.game-area::-webkit-scrollbar-thumb{background:rgba(180,140,50,.22);border-radius:2px}.game-area::-webkit-scrollbar-track{background:transparent}
+.game-area::-webkit-scrollbar{width:4px}.game-area::-webkit-scrollbar-thumb{background:#1e3a6e;border-radius:2px}
 
 /* Question header */
 .q-header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -479,28 +480,43 @@ const PM={
   gold: {label:'Amber',dot:'#ffab00',prog:'#ffab00'},
 };
 
-// ── Question bank (20 questions) ───────────────────────────
+// ── Question bank (30 questions — quotes, tense sentences, proverbs) ──
 const QUESTIONS=[
-  {hint:"A famous English proverb about seizing opportunities early.",author:"English Proverb",bio:"This centuries-old English saying dates back to the 1600s. It encourages people to start work early and be proactive. The earliest written record appears in John Ray's collection of English proverbs from 1670, and it remains one of the most recognized sayings in the English language.",sentence:"The early bird catches the worm"},
-  {hint:"A well-known saying about deeds versus words.",author:"Abraham Lincoln (attributed)",bio:"Abraham Lincoln (1809–1865) was the 16th President of the United States. He led the nation through the Civil War and abolished slavery. Though this phrase is attributed to many, Lincoln's leadership embodied its spirit — he was known for decisive action over empty rhetoric, preserving the Union through one of its darkest periods.",sentence:"Actions speak louder than words"},
-  {hint:"A motivational saying about never giving up.",author:"W.C. Fields",bio:"W.C. Fields (1880–1946) was an American comedian, actor, and writer known for his deadpan style. Though he said this line with comic irony, it became one of the most quoted pieces of advice in popular culture. Fields rose from poverty to become one of Hollywood's biggest stars through sheer persistence.",sentence:"If at first you do not succeed try again"},
-  {hint:"A quote connecting knowledge and authority.",author:"Francis Bacon",bio:"Sir Francis Bacon (1561–1626) was an English philosopher, statesman, and scientist who pioneered the scientific method. His phrase 'Scientia est potentia' (Knowledge is power) became one of the most influential ideas in Western thought, arguing that understanding the natural world gives humanity the power to shape it.",sentence:"Knowledge is power and power is knowledge"},
-  {hint:"A Shakespearean warning about false appearances.",author:"William Shakespeare",bio:"William Shakespeare (1564–1616) was an English playwright and poet widely regarded as the greatest writer in the English language. This line comes from The Merchant of Venice (Act II, Scene VII), where it warns Prince Morocco not to judge by surface appearances — a timeless lesson about deception and true value.",sentence:"All that glitters is not gold"},
-  {hint:"A proverb about loyalty in hard times.",author:"Richard Graves",bio:"This proverb is often attributed to Richard Graves (1715–1804), an English author and clergyman who used a similar phrase in his 1773 novel. The sentiment is ancient — it reflects a universal truth that true friendship reveals itself most clearly during difficult times.",sentence:"A friend in need is a friend indeed"},
-  {hint:"A modern saying about the importance of planning.",author:"Benjamin Franklin (adapted)",bio:"Benjamin Franklin (1706–1790) was one of America's founding fathers — a scientist, inventor, diplomat, and writer. His actual quote was 'By failing to prepare, you are preparing to fail.' This adapted version captures the same wisdom: effective planning is fundamental to success in any endeavor.",sentence:"Failing to plan is planning to fail"},
-  {hint:"A patriotic motto about the power of unity.",author:"Aesop (adapted)",bio:"This phrase traces back to Aesop's fables (620–564 BCE), the legendary Greek storyteller. His fable of the bundle of sticks demonstrated that unity brings strength while division brings vulnerability. The phrase later appeared in John Dickinson's 1768 'Liberty Song' and became a motto for the American colonies.",sentence:"United we stand divided we fall"},
-  {hint:"A proverb urging caution before bold action.",author:"Samuel Butler",bio:"Samuel Butler (1612–1680) was an English poet and satirist best known for his mock-heroic poem 'Hudibras.' He popularized this phrase in his writing, though the concept appears in Aesop and ancient texts. It remains a cornerstone of cautious wisdom, reminding us to think carefully before committing to irreversible actions.",sentence:"Look before you leap into the unknown"},
-  {hint:"A fundamental principle about truthfulness.",author:"Benjamin Franklin",bio:"Benjamin Franklin (1706–1790) first recorded this proverb in his famous 'Poor Richard's Almanack' in 1736. As a diplomat and statesman, Franklin understood that trust built on honesty was more durable than any short-term gain from deception. His almanac shaped the moral outlook of a generation of Americans.",sentence:"Honesty is the best policy in every situation"},
-  {hint:"A reassuring proverb about the reward of patience.",author:"Lady Mary Montgomerie Currie",bio:"Though often thought ancient, this saying was popularized by Lady Mary Montgomerie Currie (1843–1905), a Scottish poet who published under the pen name 'Violet Fane.' She used the phrase in her 1892 poem. It captures the optimistic belief that persistence and patience are eventually rewarded.",sentence:"Good things come to those who wait"},
-  {hint:"An optimistic view of failure as a learning tool.",author:"John Dewey",bio:"John Dewey (1859–1952) was an American philosopher, psychologist, and educational reformer who profoundly shaped modern education. He believed that learning happens through experience and reflection on mistakes rather than rote memorization. His ideas underpin modern growth mindset thinking promoted by psychologists like Carol Dweck.",sentence:"Every mistake is a chance to learn something new"},
-  {hint:"A saying about the fleeting nature of chances.",author:"English Proverb",bio:"This proverb appears in various forms across many cultures, from the Latin 'Occasio aegre offertur' to its English rendition. It captures a universal anxiety: opportunities are rare and fleeting. The image of a door that opens briefly before closing forever makes this one of the most emotionally resonant pieces of folk wisdom.",sentence:"Opportunity knocks only once at your door"},
-  {hint:"A classic saying about collaborative thinking.",author:"John Heywood",bio:"John Heywood (1497–c.1580) was an English playwright and epigrammatist who compiled the first major collection of English proverbs in 1546, where this saying first appeared in print. Heywood's collection preserved centuries of folk wisdom and directly influenced Shakespeare and many other writers.",sentence:"Two heads are always better than one"},
-  {hint:"A powerful modern definition of bravery.",author:"Nelson Mandela",bio:"Nelson Mandela (1918–2013) was a South African anti-apartheid activist who spent 27 years in prison before becoming South Africa's first democratically elected president. This quote reflects his own life: he felt fear but acted anyway. His courage in the face of systemic oppression became an inspiration for human rights movements worldwide.",sentence:"Courage is not the absence of fear"},
-  {hint:"A philosophical observation about the nature of existence.",author:"Heraclitus",bio:"Heraclitus of Ephesus (c.535–c.475 BCE) was a pre-Socratic Greek philosopher famous for his doctrine of constant flux. His original Greek phrase 'panta rhei' (everything flows) expressed the idea that reality is fundamentally dynamic. This paradox — that change itself is the one unchanging truth — influenced Plato, Hegel, and modern physics.",sentence:"Change is the only constant thing in life"},
-  {hint:"A design principle favoring elegant simplicity.",author:"Leonardo da Vinci",bio:"Leonardo da Vinci (1452–1519) was an Italian Renaissance polymath — painter, sculptor, architect, musician, engineer, and scientist. This design philosophy is attributed to him and perfectly reflects his approach: his greatest works achieve extraordinary impact through elegant economy of means.",sentence:"Simple solutions are often the best solutions"},
-  {hint:"A statement about the engine behind all discovery.",author:"Marie Curie",bio:"Marie Curie (1867–1934) was a Polish-French physicist and chemist who conducted pioneering research on radioactivity. She was the first woman to win a Nobel Prize and the only person to win Nobels in two different sciences (Physics 1903, Chemistry 1911). Her insatiable curiosity drove discoveries that transformed medicine and science.",sentence:"Curiosity is the beginning of all great discoveries"},
-  {hint:"A famous declaration about the value of effort.",author:"Thomas Edison",bio:"Thomas Edison (1847–1931) was an American inventor who held over 1,000 US patents. He developed the phonograph, the motion picture camera, and a practical electric light bulb. Edison was famous for his relentless work ethic — famously saying genius is 1% inspiration and 99% perspiration, embodying this principle in every invention.",sentence:"There is no substitute for hard work and dedication"},
-  {hint:"A poetic reminder that ambition requires action.",author:"Walt Disney",bio:"Walt Disney (1901–1966) was an American entrepreneur, animator, and film producer who revolutionized family entertainment. He co-founded The Walt Disney Company and created iconic characters like Mickey Mouse. This quote reflects his life philosophy — he transformed impossible dreams into reality through persistent, bold action at every stage of his career.",sentence:"Dreams without action are just wishes in the wind"},
+  // ── Tense / Grammar sentences ──
+  {hint:"Present perfect tense: someone finished homework before going out.",author:"Grammar Practice",bio:"The present perfect tense connects a past action to the present moment. It uses 'have/has + past participle' and shows that something happened at an unspecified time before now or has relevance to the present. It is one of the most commonly tested structures in English exams.",sentence:"She has finished her homework before going to the park",category:"Tense"},
+  {hint:"Past continuous tense: two things happening at the same time yesterday.",author:"Grammar Practice",bio:"The past continuous (was/were + -ing) describes an action that was in progress at a specific time in the past. It is often used with the simple past to show that one action interrupted another. For example: 'I was cooking when she called.' This tense is essential for storytelling.",sentence:"They were playing football when it started to rain",category:"Tense"},
+  {hint:"Future simple: a plan to travel next summer.",author:"Grammar Practice",bio:"The future simple tense (will + base verb) expresses a spontaneous decision, prediction, or promise about the future. It differs from 'going to' which implies a pre-made plan. 'Will' is also used for offers and requests, making it one of the most versatile structures in English.",sentence:"We will travel to Paris next summer for our holiday",category:"Tense"},
+  {hint:"Past perfect: she had left before he arrived.",author:"Grammar Practice",bio:"The past perfect (had + past participle) describes an action completed before another past action. It establishes a clear sequence of events in the past. Without it, sentences can become ambiguous about which event came first. It is commonly tested in advanced grammar and storytelling exercises.",sentence:"She had already left the house before he arrived",category:"Tense"},
+  {hint:"Present continuous: describing what someone is doing right now.",author:"Grammar Practice",bio:"The present continuous (am/is/are + -ing) describes actions happening at this exact moment, or temporary situations. It can also describe future arrangements: 'I am meeting her tomorrow.' It contrasts with the simple present, which describes habits, facts, and routines.",sentence:"He is reading a book and drinking coffee right now",category:"Tense"},
+  {hint:"Conditional sentence: if you study hard, you will pass.",author:"Grammar Practice",bio:"First conditional sentences (if + present simple, will + base verb) describe real and possible situations in the future. They are used for predictions, warnings, and promises. Second and third conditionals cover hypothetical and impossible situations, making conditionals a rich area of English grammar.",sentence:"If you study hard you will pass the examination easily",category:"Tense"},
+  {hint:"Simple past: a story about what someone did last weekend.",author:"Grammar Practice",bio:"The simple past tense describes completed actions at a specific time in the past. Regular verbs add -ed (walked, played) while irregular verbs change form entirely (went, saw, ate). It is the most commonly used narrative tense in English and the foundation of storytelling.",sentence:"Last weekend she visited her grandmother and cooked dinner together",category:"Tense"},
+  {hint:"Passive voice: the letter was written by the student.",author:"Grammar Practice",bio:"The passive voice shifts focus from the doer of an action to the receiver. It is formed with be + past participle. Passive constructions are common in formal writing, news reports, and scientific texts where the agent is unknown, unimportant, or intentionally omitted for emphasis.",sentence:"The letter was written by the student yesterday morning",category:"Tense"},
+  {hint:"Future perfect: something that will be completed before a deadline.",author:"Grammar Practice",bio:"The future perfect (will have + past participle) describes an action that will be completed before a specific point in the future. For example: 'By Friday, I will have finished the report.' It is used in formal writing, planning, and academic English contexts.",sentence:"By Monday she will have completed all her assignments",category:"Tense"},
+  {hint:"Comparative sentence: comparing two cities using better and more.",author:"Grammar Practice",bio:"Comparative adjectives are used to compare two things. Short adjectives add -er (faster, taller), while longer adjectives use 'more' (more beautiful, more expensive). Superlatives (-est / most) compare three or more. This is a core area of English grammar taught at every level.",sentence:"This city is much better and more exciting than the last",category:"Tense"},
+
+  // ── Proverbs ──
+  {hint:"A proverb about patience — good things take time.",author:"Lady Mary Montgomerie Currie",bio:"Lady Mary Montgomerie Currie (1843–1905) was a Scottish poet who published under the pen name 'Violet Fane.' She popularised this saying in her 1892 poem. The sentiment reflects a universal optimism: persistence and patience are eventually rewarded in all areas of life.",sentence:"Good things come to those who wait",category:"Proverb"},
+  {hint:"A Shakespearean proverb: do not judge by appearances alone.",author:"William Shakespeare",bio:"William Shakespeare (1564–1616) wrote this line in The Merchant of Venice (Act II). Prince Morocco is warned not to choose a casket based on its outward beauty. The proverb has since become a universal caution against trusting surface appearances in people, situations, and ideas.",sentence:"All that glitters is not gold",category:"Proverb"},
+  {hint:"A proverb about the value of loyal friendship.",author:"English Proverb",bio:"This centuries-old English proverb reflects a truth recognised across cultures: true friendship proves itself in hardship, not in times of comfort. The sentiment appears in ancient Greek texts and medieval English literature. It remains one of the most enduring tests of genuine human bonds.",sentence:"A friend in need is a friend indeed",category:"Proverb"},
+  {hint:"A proverb about acting early to gain an advantage.",author:"John Ray",bio:"John Ray (1627–1705) was an English naturalist who compiled one of the first major collections of English proverbs in 1670, where this phrase first appeared in print. It reflects an agricultural mindset: the farmer who starts earliest secures the most. It has since become a universal call for proactivity.",sentence:"The early bird catches the worm",category:"Proverb"},
+  {hint:"A proverb about the power of collective strength.",author:"Aesop",bio:"Aesop (c.620–564 BCE) was a legendary Greek storyteller. His fable of the bundle of sticks taught that individual twigs break easily but together they cannot be broken. The proverb was later adopted by the American colonies as a symbol of revolutionary unity against British rule.",sentence:"United we stand divided we fall",category:"Proverb"},
+  {hint:"A proverb: think carefully before you take a big step.",author:"Samuel Butler",bio:"Samuel Butler (1612–1680), English poet and satirist, popularised this phrase in his mock-heroic poem Hudibras. The concept of pausing before irreversible action appears in Aesop's fables and ancient Roman writing. It remains essential advice in business, relationships, and everyday decision-making.",sentence:"Look before you leap into the unknown",category:"Proverb"},
+  {hint:"A proverb about honesty being the wisest approach.",author:"Benjamin Franklin",bio:"Benjamin Franklin (1706–1790) recorded this saying in his famous Poor Richard's Almanack in 1736. As a diplomat who negotiated complex treaties, Franklin understood that lasting trust comes only from honesty. The almanac shaped the moral values of a generation of early Americans.",sentence:"Honesty is the best policy in every situation",category:"Proverb"},
+  {hint:"A proverb about working together producing better results.",author:"John Heywood",bio:"John Heywood (1497–c.1580) was an English playwright who compiled the first major collection of English proverbs in 1546. His collection preserved centuries of folk wisdom and became a source that directly influenced Shakespeare. This proverb remains a cornerstone of teamwork philosophy worldwide.",sentence:"Two heads are always better than one",category:"Proverb"},
+  {hint:"A proverb about not letting opportunities slip away.",author:"English Proverb",bio:"This proverb appears across many languages and cultures, reflecting a shared human anxiety about missed chances. The Latin phrase 'Occasio aegre offertur' carries the same meaning. The image of knocking at a door that will soon close makes this one of the most vivid pieces of motivational folk wisdom.",sentence:"Opportunity knocks only once at your door",category:"Proverb"},
+  {hint:"A proverb about the unstoppable nature of change.",author:"Heraclitus",bio:"Heraclitus of Ephesus (c.535–c.475 BCE) was a pre-Socratic Greek philosopher who argued that reality is in constant flux. His original phrase 'panta rhei' means everything flows. The idea that change is the only constant influenced Plato, Hegel, and even modern physics and philosophy of science.",sentence:"Change is the only constant thing in life",category:"Proverb"},
+
+  // ── Famous Quotes ──
+  {hint:"Nelson Mandela on courage — it is not the absence of fear.",author:"Nelson Mandela",bio:"Nelson Mandela (1918–2013) was a South African anti-apartheid leader who spent 27 years in prison before becoming his country's first democratically elected president. This quote reflects his own life experience: he was afraid many times but acted despite fear. He became a global symbol of dignity and resilience.",sentence:"Courage is not the absence of fear",category:"Quote"},
+  {hint:"Thomas Edison on the relationship between hard work and genius.",author:"Thomas Edison",bio:"Thomas Edison (1847–1931) held over 1,000 US patents and invented the phonograph, the motion picture camera, and a practical light bulb. He was famous for his relentless work ethic, reportedly saying that genius is one percent inspiration and ninety-nine percent perspiration — this quote embodies that spirit.",sentence:"There is no substitute for hard work and dedication",category:"Quote"},
+  {hint:"Marie Curie on what drives all great scientific discoveries.",author:"Marie Curie",bio:"Marie Curie (1867–1934) was a Polish-French physicist who pioneered research on radioactivity. She was the first woman to win a Nobel Prize and the only person ever to win Nobels in two different sciences — Physics in 1903 and Chemistry in 1911. Her boundless curiosity drove her historic breakthroughs.",sentence:"Curiosity is the beginning of all great discoveries",category:"Quote"},
+  {hint:"Walt Disney: dreams alone are not enough — you must act.",author:"Walt Disney",bio:"Walt Disney (1901–1966) transformed imagination into reality, creating Mickey Mouse, building Disneyland, and founding The Walt Disney Company. He faced bankruptcy and rejection many times before succeeding. This quote perfectly captures his belief that bold, persistent action — not dreaming alone — is what creates lasting achievement.",sentence:"Dreams without action are just wishes in the wind",category:"Quote"},
+  {hint:"Francis Bacon connecting knowledge directly to power.",author:"Francis Bacon",bio:"Sir Francis Bacon (1561–1626) was an English philosopher and statesman who laid foundations for the scientific method. His Latin phrase 'Scientia est potentia' became one of the most influential ideas in Western intellectual history. He argued that systematic knowledge of the natural world gives humanity power over it.",sentence:"Knowledge is power and power is knowledge",category:"Quote"},
+  {hint:"Abraham Lincoln: actions carry more weight than words.",author:"Abraham Lincoln",bio:"Abraham Lincoln (1809–1865) was the 16th President of the United States, leading the nation through the Civil War and abolishing slavery. Though this saying is attributed to many sources, Lincoln's own leadership embodied it. He was known for decisive, principled action rather than empty political rhetoric.",sentence:"Actions speak louder than words",category:"Quote"},
+  {hint:"Leonardo da Vinci on the elegance of simplicity in design.",author:"Leonardo da Vinci",bio:"Leonardo da Vinci (1452–1519) was a Renaissance polymath — painter, sculptor, architect, scientist, and engineer. This design philosophy runs through all his greatest works, from the Mona Lisa to his engineering sketches. He believed that eliminating the unnecessary is what elevates craft into mastery.",sentence:"Simple solutions are often the best solutions",category:"Quote"},
+  {hint:"W.C. Fields: never stop trying, no matter how many times you fail.",author:"W.C. Fields",bio:"W.C. Fields (1880–1946) was an American comedian and actor who rose from poverty to become one of Hollywood's biggest stars through sheer persistence. Though he delivered this line with characteristic irony, it became one of the most sincere pieces of motivational advice in popular culture.",sentence:"If at first you do not succeed try again",category:"Quote"},
+  {hint:"Benjamin Franklin on the danger of failing to prepare.",author:"Benjamin Franklin",bio:"Benjamin Franklin (1706–1790) was a founding father of the United States — scientist, inventor, diplomat, and author of Poor Richard's Almanack. His life was defined by meticulous preparation: from his electricity experiments to his negotiations with France during the Revolutionary War. This quote captures his core philosophy.",sentence:"Failing to plan is planning to fail",category:"Quote"},
+  {hint:"John Dewey: every failure holds a lesson if you look for it.",author:"John Dewey",bio:"John Dewey (1859–1952) was an American philosopher and educational reformer who revolutionised how schools teach children. He believed that real learning comes from experience and reflection — especially from mistakes. His ideas underpin the modern growth mindset approach championed by psychologist Carol Dweck.",sentence:"Every mistake is a chance to learn something new",category:"Quote"},
 ];
 
 // ── Seeded RNG / shuffle ───────────────────────────────────
@@ -515,7 +531,7 @@ function buildQuestions(roomId){
   return selected.map((q,i)=>{
     const words=q.sentence.split(' ');
     const rng2=mulberry32(hashStr(roomId+'_q'+i));
-    return{hint:q.hint,author:q.author,bio:q.bio,sentence:q.sentence,words:shuffle(words,rng2)};
+    return{hint:q.hint,author:q.author,bio:q.bio,category:q.category||'',sentence:q.sentence,words:shuffle(words,rng2)};
   });
 }
 
@@ -614,6 +630,12 @@ function showEndScreen(ga){
     <div style="background:rgba(8,16,40,.85);border:1px solid rgba(180,140,50,.18);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:5px">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <span style="font-family:'Cinzel',serif;font-size:9px;color:#506080;letter-spacing:.1em">Q${i+1}</span>
+        ${q.category?`<span style="font-family:'Cinzel',serif;font-size:8px;padding:1px 6px;border-radius:100px;border:1px solid;${
+          q.category==='Tense'?'background:rgba(40,120,200,.15);border-color:rgba(80,160,255,.3);color:#80c0ff':
+          q.category==='Proverb'?'background:rgba(140,100,10,.18);border-color:rgba(200,160,40,.35);color:#d4b040':
+          q.category==='Quote'?'background:rgba(160,60,200,.15);border-color:rgba(200,100,255,.3);color:#d080ff':
+          'background:rgba(40,140,60,.15);border-color:rgba(80,200,100,.3);color:#80e0a0'
+        }">${esc(q.category)}</span>`:''}
         <span style="font-family:'Cinzel',serif;font-size:11px;color:#ffe680;flex:1">${esc(q.sentence)}</span>
       </div>
       <span style="font-family:'Cinzel',serif;font-size:10px;color:#b8860b;letter-spacing:.08em">— ${esc(q.author)}</span>
@@ -621,7 +643,7 @@ function showEndScreen(ga){
     </div>`).join('');
   ga.innerHTML=`
     <div style="font-family:'Cinzel',serif;font-size:18px;font-weight:900;color:${col};text-align:center;letter-spacing:.14em;padding:6px 0">${result}</div>
-    <div style="font-family:'Cinzel',serif;font-size:11px;color:#7080a0;text-align:center;margin-bottom:4px;letter-spacing:.08em">📖 MEET THE AUTHORS BEHIND TODAY'S QUOTES</div>
+    <div style="font-family:'Cinzel',serif;font-size:11px;color:#7080a0;text-align:center;margin-bottom:4px;letter-spacing:.08em">📖 LEARN MORE ABOUT TODAY'S QUESTIONS</div>
     <div style="display:flex;flex-direction:column;gap:8px;width:100%">${bios}</div>`;
 }
 
@@ -634,17 +656,44 @@ function renderGame(){
     showEndScreen(ga);return;
   }
 
-  // Find the next unsolved question for MY team
+  // Find which question to show — respect _currentQ (skip-aware)
   const mySolved=_solved[_myTeam]||{};
-  let qi=0;
-  while(qi<_questions.length && mySolved[qi]){qi++;}
+  const totalSolved=Object.keys(mySolved).length;
 
-  if(qi>=_questions.length){
+  // If all solved
+  if(totalSolved>=_questions.length){
     ga.innerHTML=`<div style="font-family:'Cinzel',serif;font-size:14px;color:#40b060;text-align:center;padding:24px;letter-spacing:.1em">✓ ALL QUESTIONS SOLVED!<br><span style="font-size:11px;color:#506080">Waiting for result…</span></div>`;
     return;
   }
 
-  if(_currentQ!==qi){_currentQ=qi;initQuestion(qi);}
+  // If current question was solved (by self or teammate), advance to next unsolved
+  // but respect _skipped so skip is not overridden
+  if(mySolved[_currentQ]){
+    let found=false;
+    // Try to find next unsolved that is not skipped first
+    for(let i=_currentQ+1;i<_questions.length;i++){
+      if(!mySolved[i]&&!_skipped[i]){_currentQ=i;initQuestion(i);found=true;break;}
+    }
+    if(!found){
+      // Wrap from start
+      for(let i=0;i<_questions.length;i++){
+        if(!mySolved[i]&&!_skipped[i]){_currentQ=i;initQuestion(i);found=true;break;}
+      }
+    }
+    if(!found){
+      // All remaining are skipped, clear skips and pick first unsolved
+      _skipped={};
+      for(let i=0;i<_questions.length;i++){
+        if(!mySolved[i]){_currentQ=i;initQuestion(i);found=true;break;}
+      }
+    }
+    if(!found)return;
+  }
+
+  // Ensure pool is initialised for this question
+  if(_pool.length===0&&_arranged.length===0){initQuestion(_currentQ);}
+
+  const qi=_currentQ;
 
   const q=_questions[qi];
   const solvedCount=Object.keys(mySolved).length;
@@ -670,9 +719,16 @@ function renderGame(){
       <span class="q-score">${solvedCount} solved</span>
     </div>
     <div class="q-card">
-      <span class="q-label">💡 Hint</span>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+        <span class="q-label">💡 Hint</span>
+        ${q.category?`<span style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:.1em;padding:1px 7px;border-radius:100px;border:1px solid;${
+          q.category==='Tense'?'background:rgba(40,120,200,.15);border-color:rgba(80,160,255,.3);color:#80c0ff':
+          q.category==='Proverb'?'background:rgba(140,100,10,.18);border-color:rgba(200,160,40,.35);color:#d4b040':
+          'background:rgba(100,40,160,.15);border-color:rgba(160,80,220,.3);color:#c080ff'
+        }">${esc(q.category)}</span>`:''}
+      </div>
       <span class="q-hint">${esc(q.hint)}</span>
-      <span style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;color:#b8860b;margin-top:2px">— ${esc(q.author)}</span>
+      <span style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;color:#b8860b">— ${esc(q.author)}</span>
     </div>
     <div class="answer-zone" id="answer-zone">
       <span class="answer-zone-label">YOUR ANSWER</span>
