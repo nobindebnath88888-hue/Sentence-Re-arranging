@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Linguistics League</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -287,9 +288,20 @@ input[type=text]:focus{border-color:#b8860b;box-shadow:0 0 10px rgba(180,140,50,
 .end-author-btn:hover{background:rgba(180,140,50,.22);color:#ffe680}
 .end-author-plain{font-family:'Cinzel',serif;font-size:9px;color:#7080a0;letter-spacing:.05em}
 .end-bio-text{font-size:12px;color:#8090a8;line-height:1.55}
-.dl-btn{background:linear-gradient(135deg,#1a3a6a,#2a5aaa);border:1px solid #3a7abb;
-  border-radius:8px;color:#a0c8f8;font-family:'Cinzel',serif;font-size:11px;font-weight:700;
-  letter-spacing:.08em;padding:9px 20px;cursor:pointer;transition:all .2s;align-self:center}
+.dl-btn{
+  background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(59,130,246,.15));
+  border:1px solid rgba(180,140,50,.35);
+  border-radius:9px;color:#e8d5a0;font-family:'Cinzel',serif;font-size:11px;font-weight:700;
+  letter-spacing:.1em;padding:10px 22px;cursor:pointer;transition:all .25s;align-self:center;
+  position:relative;overflow:hidden;
+}
+.dl-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(249,115,22,.08),rgba(59,130,246,.08));
+  opacity:0;transition:opacity .25s;
+}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 4px 18px rgba(180,140,50,.25);border-color:rgba(180,140,50,.6)}
+.dl-btn:hover::before{opacity:1}
 .dl-btn:hover{background:linear-gradient(135deg,#2a5aaa,#3a7acc);box-shadow:0 0 14px rgba(60,130,200,.35);transform:translateY(-1px)}
 
 /* ── Overlays ─────────────────────────────────────────────── */
@@ -319,11 +331,35 @@ input[type=text]:focus{border-color:#b8860b;box-shadow:0 0 10px rgba(180,140,50,
   color:#e8d5a0;font-family:'Cinzel',serif;font-size:12px;padding:10px 18px;opacity:0;
   transition:all .3s;pointer-events:none;z-index:9998}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#uimode-btn{position:fixed;top:10px;right:12px;z-index:9000;width:32px;height:32px;border-radius:50%;
-  border:1.5px solid rgba(180,140,50,.45);background:rgba(10,22,50,.75);backdrop-filter:blur(8px);
-  color:#d4a017;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 12px rgba(0,0,0,.45);transition:all .2s}
-#uimode-btn:hover{transform:scale(1.1)}
+/* ── Light/Dark toggle pill ──────────────────────────────── */
+#uimode-btn{
+  position:fixed;top:12px;right:14px;z-index:9000;
+  width:52px;height:26px;border-radius:13px;
+  background:rgba(10,22,50,.85);
+  border:1.5px solid rgba(180,140,50,.4);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  cursor:pointer;transition:background .3s,border-color .3s;
+  box-shadow:0 2px 12px rgba(0,0,0,.45);
+  display:flex;align-items:center;padding:2px 3px;
+}
+#uimode-btn::after{
+  content:'';display:block;
+  width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(135deg,#d4a017,#ffe680);
+  box-shadow:0 1px 4px rgba(0,0,0,.4);
+  transition:transform .3s cubic-bezier(.4,0,.2,1),background .3s;
+  transform:translateX(0);
+}
+#uimode-btn.light-mode{
+  background:rgba(255,248,220,.9);
+  border-color:rgba(200,150,30,.5);
+}
+#uimode-btn.light-mode::after{
+  background:linear-gradient(135deg,#f97316,#fbbf24);
+  transform:translateX(26px);
+}
+body.light #uimode-btn{background:rgba(255,248,220,.9);border-color:rgba(200,150,30,.5)}
+body.light #uimode-btn::after{background:linear-gradient(135deg,#f97316,#fbbf24);transform:translateX(26px)}
 
 /* ── Mobile ───────────────────────────────────────────────── */
 @media(max-width:640px){
@@ -521,7 +557,7 @@ input[type=text]:focus{border-color:#b8860b;box-shadow:0 0 10px rgba(180,140,50,
 
 <div id="board-notif"><div class="bn-title" id="bn-title"></div><div class="bn-sub" id="bn-sub"></div></div>
 <div id="toast" class="toast"></div>
-<button id="uimode-btn" title="Toggle Light/Dark">🌙</button>
+<button id="uimode-btn" title="Toggle Light/Dark"></button>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -966,21 +1002,83 @@ function showEndScreen(){
   document.getElementById('end-modal').classList.add('open');
 }
 
-// ── Download ───────────────────────────────────────────────
+// ── Download (PDF) ─────────────────────────────────────
 window.downloadResults=function(){
   if(!_questions)return;
-  let txt='LINGUISTICS LEAGUE — GAME RESULTS\n'+'═'.repeat(40)+'\n\n';
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const PW=210,PH=297,M=18,CW=PW-M*2;
+
+  function addWatermark(){
+    doc.saveGraphicsState();
+    doc.setGState(new doc.GState({opacity:0.07}));
+    const cx=PW/2,cy=PH/2,r=28;
+    doc.setDrawColor(249,115,22);doc.setLineWidth(8);doc.circle(cx-r*0.62,cy,r*0.72,'S');
+    doc.setDrawColor(59,130,246);doc.setLineWidth(8);doc.circle(cx+r*0.62,cy,r*0.72,'S');
+    doc.setFontSize(14);doc.setTextColor(180,140,50);doc.setFont('helvetica','bold');
+    doc.text("Porimol's",cx,cy+r+12,{align:'center'});
+    doc.restoreGraphicsState();
+  }
+
+  function header(pageNum,total){
+    doc.setFillColor(59,130,246);doc.rect(M,12,CW,1.2,'F');
+    doc.setFontSize(7);doc.setTextColor(59,130,246);doc.setFont('helvetica','normal');
+    doc.text('LINGUISTICS LEAGUE',M,10.5);
+    doc.text(`Page ${pageNum} / ${total}`,PW-M,10.5,{align:'right'});
+    doc.setFillColor(59,130,246);doc.rect(M,PH-14,CW,0.8,'F');
+    doc.setFontSize(6.5);doc.setTextColor(80,110,160);
+    doc.text("Porimol's  |  Linguistics League  |  Game Results",PW/2,PH-10,{align:'center'});
+  }
+
+  // Title page
+  addWatermark();
+  doc.setFontSize(28);doc.setTextColor(59,130,246);doc.setFont('helvetica','bold');
+  doc.text('LINGUISTICS',PW/2,72,{align:'center'});
+  doc.text('LEAGUE',PW/2,86,{align:'center'});
+  doc.setFontSize(11);doc.setTextColor(80,110,160);doc.setFont('helvetica','italic');
+  doc.text('Grammar Sentences & Tense Patterns',PW/2,100,{align:'center'});
+  doc.saveGraphicsState();
+  doc.setGState(new doc.GState({opacity:0.18}));
+  const cx2=PW/2,cy2=155,r2=34;
+  doc.setDrawColor(249,115,22);doc.setLineWidth(9);doc.circle(cx2-r2*0.62,cy2,r2*0.72,'S');
+  doc.setDrawColor(59,130,246);doc.setLineWidth(9);doc.circle(cx2+r2*0.62,cy2,r2*0.72,'S');
+  doc.setFontSize(16);doc.setTextColor(59,130,246);doc.setFont('helvetica','bold');
+  doc.text("Porimol's",cx2,cy2+r2+14,{align:'center'});
+  doc.restoreGraphicsState();
+  doc.setFontSize(9);doc.setTextColor(80,90,110);doc.setFont('helvetica','normal');
+  doc.text('Questions: '+_questions.length,PW/2,210,{align:'center'});
+  doc.text('Generated: '+new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}),PW/2,218,{align:'center'});
+
+  const totalPages=Math.ceil(_questions.length/3)+1;
+  let pageNum=1;let y=0;let qPerPage=0;
+
   _questions.forEach((q,i)=>{
-    txt+=`Q${i+1} [${q.category}]\n`;
-    txt+=`"${q.sentence}"\n`;
-    txt+=`— ${q.author}\n`;
-    // No bio for grammar questions
-    txt+='\n'+'-'.repeat(38)+'\n\n';
+    if(i===0||(qPerPage>=3)){
+      if(i>0)doc.addPage();
+      pageNum++;addWatermark();header(pageNum,totalPages);
+      y=26;qPerPage=0;
+    }
+    // Tense badge
+    doc.setFillColor(59,130,246);doc.roundedRect(M,y,14,4.5,1.2,1.2,'F');
+    doc.setFontSize(5.5);doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');
+    doc.text('TENSE',M+7,y+3,{align:'center'});
+    doc.setFontSize(7.5);doc.setTextColor(59,130,246);doc.setFont('helvetica','bold');
+    doc.text('Q'+(i+1),M+17,y+3);
+    y+=7;
+    // Sentence
+    doc.setFontSize(11);doc.setTextColor(200,225,255);doc.setFont('helvetica','bolditalic');
+    const sentLines=doc.splitTextToSize('"'+q.sentence+'"',CW);
+    doc.text(sentLines,M,y);y+=sentLines.length*5+2;
+    // Hint
+    doc.setFontSize(7.5);doc.setTextColor(130,150,180);doc.setFont('helvetica','italic');
+    const hintLines=doc.splitTextToSize('Hint: '+q.hint,CW);
+    doc.text(hintLines,M+2,y);y+=hintLines.length*4+2;
+    // Divider
+    doc.setDrawColor(30,50,90);doc.setLineWidth(0.3);doc.line(M,y+1,PW-M,y+1);
+    y+=6;qPerPage++;
   });
-  const blob=new Blob([txt],{type:'text/plain'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download='linguistics-league-results.txt';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+
+  doc.save('linguistics-league-results.pdf');
 };
 
 // ── Players / Log ──────────────────────────────────────────
@@ -1164,11 +1262,14 @@ document.getElementById('ri').addEventListener('keydown',e=>{if(e.key==='Enter')
 (function(){
   const btn=document.getElementById('uimode-btn');
   let light=false;
-  try{if(localStorage.getItem('ll_ui')==='light'){light=true;document.body.classList.add('light');btn.textContent='☀️';}}catch(e){}
+  const KEY=document.title.includes('Philosophy')?'pl_ui':'ll_ui';
+  try{if(localStorage.getItem(KEY)==='light'){light=true;document.body.classList.add('light');btn.classList.add('light-mode');btn.title='Switch to Dark';}}catch(e){}
   btn.addEventListener('click',()=>{
-    light=!light;document.body.classList.toggle('light',light);
-    btn.textContent=light?'☀️':'🌙';
-    try{localStorage.setItem('ll_ui',light?'light':'dark');}catch(e){}
+    light=!light;
+    document.body.classList.toggle('light',light);
+    btn.classList.toggle('light-mode',light);
+    btn.title=light?'Switch to Dark':'Switch to Light';
+    try{localStorage.setItem(KEY,light?'light':'dark');}catch(e){}
   });
 })();
 </script>
